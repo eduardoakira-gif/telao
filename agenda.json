@@ -1,6 +1,6 @@
 {
   "source": "COMPETITIVO FLUXO W7M",
-  "updated": "2026-11-27T23:14:58-03:00",
+  "updated": "2026-11-28T20:48:39-03:00",
   "events": [
     {
       "id": "h8l0tot7ag8kpe4bqhu5hsh1sc@google.com-2026-11-28T07:00:00-03:00",
@@ -14,6 +14,20 @@
       "title": "(VLR) VCT Kickoff vs STV",
       "start": "2026-11-28T17:00:00-03:00",
       "end": "2026-11-28T19:30:00-03:00",
+      "live": ""
+    },
+    {
+      "id": "6u5kbh8hobvslnktsj4rbdgbbe@google.com-2026-12-03T17:00:00-03:00",
+      "title": "(VLR) VCT Kickoff vs ???",
+      "start": "2026-12-03T17:00:00-03:00",
+      "end": "2026-12-03T19:30:00-03:00",
+      "live": ""
+    },
+    {
+      "id": "3ijrm7dc3thd6o811dn8ltbjm0@google.com-2026-12-12T18:00:00-03:00",
+      "title": "[R6] Six Invitational LCQ",
+      "start": "2026-12-12T18:00:00-03:00",
+      "end": "2026-12-12T21:00:00-03:00",
       "live": ""
     },
     {
