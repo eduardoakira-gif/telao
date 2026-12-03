@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060507">
+<title>Camisa Rosa · Seja avisado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root{
+  --black:#060507; --card:#111014; --line:#2a2530;
+  --pink:#ff1f55; --rosa:#ff5fa8; --violet:#a42cff; --white:#fff; --mute:#a59fae;
+  --grad:linear-gradient(90deg,var(--pink) 0%,#ff2a8a 55%,var(--violet) 100%);
+  --f-display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --f-ui:"Archivo",Arial,sans-serif;
+  --f-brush:"Permanent Marker","Marker Felt",cursive;
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;min-height:100svh;color:var(--white);font-family:var(--f-ui);
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,47,138,.25),transparent 60%),var(--black);
+  display:flex;justify-content:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:22px}
+.logo{height:38px;width:auto;align-self:center}
+.hero{text-align:center}
+.kicker{font-family:var(--f-brush);color:var(--rosa);font-size:20px;margin:0 0 6px;transform:rotate(-2deg)}
+h1{font-family:var(--f-display);text-transform:uppercase;font-size:34px;line-height:1;margin:0}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:16px;line-height:1.45;margin:12px 0 0}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:7px;font-weight:700;font-size:14px;letter-spacing:.02em}
+input[type=text],input[type=tel]{font:600 18px var(--f-ui);color:var(--white);background:#0a090c;border:1.5px solid var(--line);border-radius:12px;padding:14px;outline:none;width:100%}
+input:focus{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(255,95,168,.2)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;color:var(--mute);font-size:13px;line-height:1.4}
+.check input{width:20px;height:20px;accent-color:var(--pink);margin:0;flex:none}
+button{font:800 17px var(--f-ui);text-transform:uppercase;letter-spacing:.05em;color:#fff;border:0;border-radius:12px;padding:16px;background:var(--grad);cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#ff8a9e;font-size:14px;font-weight:600;min-height:1em;margin:0}
+.hp{position:absolute;left:-9999px}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--f-display);font-size:28px;text-transform:uppercase;margin:4px 0 0}
+.done p{color:var(--mute);margin:0;line-height:1.45}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.foot{color:#6f6878;font-size:12px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../../assets/segue-o-fx.png" alt="Segue o Fluxo">
+  <div class="hero">
+    <p class="kicker">edição especial</p>
+    <h1>Seja avisado da <span class="g">camisa rosa</span></h1>
+    <p class="sub">Deixe seu nome e WhatsApp. Assim que a ação para liberar a camisa começar, você fica sabendo primeiro.</p>
+  </div>
+
+  <form id="f" novalidate>
+    <label>Nome
+      <input type="text" name="nome" id="nome" autocomplete="name" placeholder="Seu nome" required>
+    </label>
+    <label>WhatsApp
+      <input type="tel" name="telefone" id="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required>
+    </label>
+    <label class="check"><input type="checkbox" id="ok" checked> Autorizo o Fluxo W7M a me chamar no WhatsApp para avisar sobre a camisa rosa.</label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+    <p class="err" id="err"></p>
+    <button id="btn" type="submit">Quero ser avisado</button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <p class="big">Tá na lista!</p>
+    <p id="doneMsg">Vamos te chamar no WhatsApp assim que a camisa rosa ficar disponível.</p>
+  </div>
+
+  <p class="foot">Segue ★ o Fluxo</p>
+</main>
+<script>
+const ENDPOINT = 'https://formsubmit.co/ajax/eduardo.akira@w7m.com.br';
+const $ = id => document.getElementById(id);
+const tel = $('tel');
+
+tel.addEventListener('input', () => {
+  let d = tel.value.replace(/\D/g, '').slice(0, 11);
+  let o = d;
+  if (d.length > 2) o = '(' + d.slice(0,2) + ') ' + d.slice(2);
+  if (d.length > 7) o = '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+  tel.value = o;
+});
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = $('nome').value.trim();
+  const digits = tel.value.replace(/\D/g, '');
+  $('err').textContent = '';
+  if (nome.length < 2) return $('err').textContent = 'Digite seu nome.';
+  if (digits.length < 10) return $('err').textContent = 'Digite seu WhatsApp com DDD.';
+  if (!$('ok').checked) return $('err').textContent = 'Marque a autorização para podermos te avisar.';
+  if (document.querySelector('[name=_honey]').value) return;
+
+  const btn = $('btn'); btn.disabled = true; btn.textContent = 'Enviando…';
+  const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        nome, telefone: tel.value, whatsapp_link: 'https://wa.me/55' + digits,
+        cadastrado_em: quando, origem: 'Tablet camisa rosa',
+        _subject: 'Camisa rosa · novo cadastro: ' + nome,
+        _template: 'table', _captcha: 'false'
+      })
+    });
+    if (!r.ok) throw new Error(r.status);
+    $('f').hidden = true;
+    $('doneMsg').textContent = 'Valeu, ' + nome.split(' ')[0] + '! Vamos te chamar no WhatsApp assim que a camisa rosa ficar disponível.';
+    $('done').hidden = false;
+  } catch (err) {
+    $('err').textContent = 'Não foi possível enviar agora. Confira a internet e tente de novo.';
+    btn.disabled = false; btn.textContent = 'Quero ser avisado';
+  }
+});
+</script>
+</body>
+</html>
