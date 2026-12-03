@@ -83,6 +83,8 @@ button:disabled{opacity:.6}
 </main>
 <script>
 const ENDPOINT = 'https://formsubmit.co/ajax/eduardo.akira@w7m.com.br';
+// Planilha "Cadastros Pink Lotus - Tablet" (Google Apps Script publicado como app da Web)
+const SHEET_ENDPOINT = '';
 const $ = id => document.getElementById(id);
 const QKEY = 'pl-pendentes';
 function readQ(){ try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch { return []; } }
@@ -90,13 +92,18 @@ function writeQ(q){ try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch
 function queue(p){ const q = readQ(); q.push(p); writeQ(q); }
 function unqueue(p){ writeQ(readQ().filter(x => !(x.telefone === p.telefone && x.cadastrado_em === p.cadastrado_em))); }
 async function send(p){
-  try {
-    const r = await fetch(ENDPOINT, { method: 'POST', keepalive: true,
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(p) });
-    if (r.ok) { unqueue(p); return true; }
-  } catch (e) {}
-  return false;
+  const jobs = [];
+  if (SHEET_ENDPOINT) jobs.push(
+    fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
+      .then(() => true, () => false));
+  jobs.push(
+    fetch(ENDPOINT, { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p) })
+      .then(r => r.ok, () => false));
+  const ok = (await Promise.all(jobs)).some(Boolean);
+  if (ok) unqueue(p);
+  return ok;
 }
 function flush(){ readQ().forEach(send); }
 window.addEventListener('online', flush);
