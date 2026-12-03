@@ -101,9 +101,11 @@ async function send(p){
     fetch(ENDPOINT, { method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p) })
       .then(r => r.ok ? r.json().then(j => String(j.success) !== 'false', () => true) : false, () => false));
-  const ok = (await Promise.all(jobs)).some(Boolean);
-  if (ok) unqueue(p);
-  return ok;
+  // sai da fila assim que qualquer destino confirmar (planilha ou e-mail)
+  return new Promise(res => {
+    let left = jobs.length;
+    jobs.forEach(j => j.then(ok => { if (ok) { unqueue(p); res(true); } else if (--left === 0) res(false); }));
+  });
 }
 function flush(){ readQ().forEach(send); }
 window.addEventListener('online', flush);
