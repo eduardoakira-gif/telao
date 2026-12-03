@@ -84,7 +84,7 @@ button:disabled{opacity:.6}
 <script>
 const ENDPOINT = 'https://formsubmit.co/ajax/eduardo.akira@w7m.com.br';
 // Planilha "Cadastros Pink Lotus - Tablet" (Google Apps Script publicado como app da Web)
-const SHEET_ENDPOINT = '';
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyrXj4uoPb6EaYM5XvA4tRuey_ylvX9KZjpXoqxfGfVJn_JUAYEPfgz23FqpQB6x20/exec';
 const $ = id => document.getElementById(id);
 const QKEY = 'pl-pendentes';
 function readQ(){ try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch { return []; } }
@@ -100,7 +100,7 @@ async function send(p){
   jobs.push(
     fetch(ENDPOINT, { method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p) })
-      .then(r => r.ok, () => false));
+      .then(r => r.ok ? r.json().then(j => String(j.success) !== 'false', () => true) : false, () => false));
   const ok = (await Promise.all(jobs)).some(Boolean);
   if (ok) unqueue(p);
   return ok;
