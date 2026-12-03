@@ -3,99 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060507">
+<meta name="theme-color" content="#d41175">
 <title>Pink Lotus · Fluxo W7M</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700;800&family=Permanent+Marker&display=swap">
 <style>
-/* Tela de tablet: chamada para a camisa rosa + QR para cadastro (camisa-rosa/cadastro/). */
+/* Tela de tablet Pink Lotus: identidade tirada da camisa (rosa, painéis brancos, estampa floral tonal). */
 :root{
-  --black:#060507; --shard:#111014; --line:#2a2530;
-  --pink:#ff1f55; --rosa:#ff5fa8; --violet:#a42cff; --white:#fff; --mute:#a59fae;
-  --grad:linear-gradient(90deg,var(--pink) 0%,#ff2a8a 55%,var(--violet) 100%);
+  --pink:#d41175; --pink-hi:#ff3d9a; --pink-deep:#9e0a55; --ink:#16050e; --white:#fff;
   --f-display:"Archivo Black","Arial Black",Impact,sans-serif;
   --f-ui:"Archivo",Arial,sans-serif;
   --f-brush:"Permanent Marker","Marker Felt",cursive;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--black);color:var(--white);font-family:var(--f-ui);overflow:hidden;-webkit-user-select:none;user-select:none}
-body{position:relative}
-.shards{position:fixed;inset:0;pointer-events:none;
-  background:
-   linear-gradient(118deg,transparent 0 62%,var(--shard) 62% 70%,transparent 70%),
-   linear-gradient(64deg,transparent 0 8%,var(--shard) 8% 13%,transparent 13%),
-   radial-gradient(60vmax 50vmax at 22% 55%,rgba(255,47,138,.22),transparent 70%),
-   radial-gradient(50vmax 40vmax at 90% 10%,rgba(164,44,255,.16),transparent 70%)}
-.wrap{position:relative;height:100%;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vmin;padding:5vmin 6vmin}
-.photo{position:relative;height:100%;max-height:88vh;display:flex;align-items:center;justify-content:center}
-.photo::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,95,168,.45),rgba(255,31,85,.08) 60%,transparent 72%);filter:blur(10px);animation:pulse 4s ease-in-out infinite}
-.photo img,.photo svg{position:relative;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3vmin 5vmin rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
-.side{display:flex;flex-direction:column;gap:3.2vmin}
-.logo{height:6vmin;width:auto;align-self:flex-start}
-.kicker{font-family:var(--f-brush);color:var(--rosa);font-size:4vmin;transform:rotate(-2deg);margin:0}
-h1{font-family:var(--f-display);font-size:8.6vmin;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
-h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.qrrow{display:flex;align-items:center;gap:3.4vmin}
-.qr{background:#fff;padding:2.2vmin;border-radius:2.4vmin;width:30vmin;height:30vmin;flex:none;box-shadow:0 0 0 .7vmin var(--pink),0 0 6vmin rgba(255,31,85,.45)}
+html,body{height:100%;margin:0;color:var(--white);font-family:var(--f-ui);overflow:hidden;-webkit-user-select:none;user-select:none;background:var(--pink)}
+.bg{position:fixed;inset:0;background:url(textura.jpg) center/cover no-repeat;animation:drift 30s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(70vmax 60vmax at 25% 50%,rgba(255,61,154,.25),transparent 65%),
+  linear-gradient(180deg,rgba(158,10,85,.15),rgba(110,5,58,.45))}
+/* painéis brancos laterais, como na camisa */
+.panel{position:fixed;top:-10vh;bottom:-10vh;width:7vmin;background:linear-gradient(180deg,#fff,#f3e6ee);box-shadow:0 0 4vmin rgba(110,5,58,.35)}
+.panel.l{left:-1vmin;transform:skewX(-6deg)}
+.panel.r{right:-1vmin;transform:skewX(6deg)}
+.wrap{position:relative;height:100%;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:5vmin;padding:5vmin 11vmin}
+.photo{height:100%;max-height:86vh;display:flex;align-items:center;justify-content:center}
+.frame{height:100%;aspect-ratio:2/3;max-width:100%;background:#fff;padding:1.4vmin 1.4vmin 6vmin;border-radius:1vmin;transform:rotate(-3deg);box-shadow:0 3vmin 6vmin rgba(70,0,35,.45);position:relative;animation:float 7s ease-in-out infinite}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:.5vmin}
+.frame figcaption{position:absolute;left:0;right:0;bottom:1.4vmin;text-align:center;font-family:var(--f-brush);color:var(--pink);font-size:3.2vmin}
+.side{display:flex;flex-direction:column;gap:3vmin}
+.top{display:flex;align-items:center;gap:2vmin}
+.logo{height:5.4vmin;width:auto;filter:drop-shadow(0 .3vmin .6vmin rgba(70,0,35,.4))}
+.tag{font:800 2vmin var(--f-ui);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;padding:1vmin 1.6vmin;border-radius:99px}
+h1{font-family:var(--f-display);font-size:8.4vmin;line-height:.95;margin:0;text-transform:uppercase;text-shadow:0 .5vmin 2vmin rgba(90,0,45,.35)}
+h1 .hl{display:inline-block;background:#fff;color:var(--pink);padding:.2vmin 1.6vmin .6vmin;margin-top:.8vmin;transform:skewX(-6deg);text-shadow:none;box-shadow:.8vmin .8vmin 0 var(--ink)}
+h1 .hl span{display:inline-block;transform:skewX(6deg)}
+.qrrow{display:flex;align-items:center;gap:3.4vmin;margin-top:1vmin}
+.qr{background:#fff;padding:2.2vmin;border-radius:2.4vmin;width:30vmin;height:30vmin;flex:none;box-shadow:1.2vmin 1.2vmin 0 var(--ink)}
 .qr img{width:100%;height:100%;display:block}
-.cta{font-size:3.6vmin;font-weight:700;line-height:1.2;margin:0}
-.cta b{color:var(--rosa)}
-.steps{list-style:none;padding:0;margin:2vmin 0 0;display:grid;gap:1.2vmin;font-size:2.5vmin;color:var(--mute);font-weight:600}
-.steps li::before{content:"";display:inline-block;width:1.1vmin;height:1.1vmin;background:var(--grad);transform:rotate(45deg);margin-right:1.4vmin;vertical-align:middle}
-.arrow{font-family:var(--f-display);color:var(--pink);font-size:5vmin;animation:nudge 1.4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-1.6vmin) rotate(-1deg)}}
-@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
-@keyframes nudge{50%{transform:translateX(-1.4vmin)}}
+.cta{font-size:3.6vmin;font-weight:800;line-height:1.2;margin:0}
+.cta b{background:var(--ink);padding:0 1vmin;border-radius:.6vmin}
+.steps{list-style:none;padding:0;margin:2.2vmin 0 0;display:grid;gap:1.3vmin;font-size:2.5vmin;font-weight:700}
+.steps li{display:flex;align-items:center;gap:1.4vmin}
+.steps li i{font-style:normal;flex:none;width:3.6vmin;height:3.6vmin;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center;font:900 2vmin var(--f-display)}
+@keyframes float{50%{transform:rotate(-2deg) translateY(-1.4vmin)}}
+@keyframes drift{to{transform:scale(1.08) translateX(-1.5%)}}
 @media (orientation:portrait){
-  .wrap{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:5vmin 6vmin 7vmin;gap:3vmin}
-  .photo{max-height:48vh}
-  .side{align-items:center;text-align:center}
-  .logo{align-self:center}
-  h1{font-size:10vmin}
-  .qrrow{flex-direction:column}
-  .qr{width:38vmin;height:38vmin}
-  .arrow{display:none}
-  .steps{justify-items:center}
+  .wrap{display:flex;flex-direction:column;justify-content:center;padding:4vh 11vmin;gap:2.6vh}
+  .photo{height:34vh;flex:none}
+  .side{align-items:center;text-align:center;gap:2vh}
+  h1{font-size:8.6vmin}
+  .qrrow{gap:4vmin;text-align:left}
+  .qr{width:34vmin;height:34vmin}
+  .cta{font-size:3.6vmin}
+  .steps{font-size:2.7vmin}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="shards"></div>
+<div class="bg"></div>
+<div class="panel l"></div><div class="panel r"></div>
 <main class="wrap">
   <div class="photo">
-    <img src="foto.png" alt="Camisa Pink Lotus Fluxo W7M" onerror="this.replaceWith(document.getElementById('silhueta').content.cloneNode(true))">
+    <figure class="frame" style="margin:0">
+      <img src="foto.jpg" alt="Camisa Pink Lotus do Fluxo W7M pendurada no gol">
+      <figcaption>Pink Lotus</figcaption>
+    </figure>
   </div>
   <section class="side">
-    <img class="logo" src="../assets/segue-o-fx.png" alt="Segue o Fluxo">
-    <p class="kicker">Pink Lotus · EA FC 27</p>
-    <h1>Quer conseguir essa <span class="g">camisa rosa?</span></h1>
+    <div class="top">
+      <img class="logo" src="../assets/segue-o-fx.png" alt="Segue o Fluxo">
+      <span class="tag">EA FC 27</span>
+    </div>
+    <h1>Quer conseguir<br>essa <span class="hl"><span>camisa rosa?</span></span></h1>
     <div class="qrrow">
       <div class="qr"><img src="qr.svg" alt="QR code para cadastro"></div>
       <div>
         <p class="cta">Escaneie o QR code e <b>seja avisado</b> quando ela ficar disponível.</p>
         <ul class="steps">
-          <li>Aponte a câmera do celular</li>
-          <li>Deixe seu nome e WhatsApp</li>
-          <li>Quando a ação começar, te avisamos</li>
+          <li><i>1</i>Aponte a câmera do celular</li>
+          <li><i>2</i>Deixe seu nome e WhatsApp</li>
+          <li><i>3</i>Quando a ação começar, te avisamos</li>
         </ul>
       </div>
     </div>
   </section>
 </main>
-<template id="silhueta">
-  <svg viewBox="0 0 400 420" width="560" aria-label="Camisa rosa">
-    <defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7bbd"/><stop offset=".55" stop-color="#ff3d93"/><stop offset="1" stop-color="#d81b6a"/></linearGradient></defs>
-    <path d="M140 20 L95 34 L20 92 L58 168 L98 146 L98 400 L302 400 L302 146 L342 168 L380 92 L305 34 L260 20 Q200 62 140 20 Z" fill="url(#jg)" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
-    <path d="M140 20 Q200 62 260 20" fill="none" stroke="#060507" stroke-width="10" stroke-linecap="round"/>
-    <path d="M98 230 L302 170 M98 290 L302 230" stroke="#fff" stroke-opacity=".18" stroke-width="18"/>
-    <text x="200" y="300" text-anchor="middle" font-family="Archivo Black,Arial Black" font-size="64" fill="#fff" fill-opacity=".92">FX</text>
-  </svg>
-</template>
 <script>
 // Toque na tela: tela cheia + mantém o tablet acordado (quando o navegador permite)
-let lock=null;
-async function wake(){try{if('wakeLock'in navigator){lock=await navigator.wakeLock.request('screen')}}catch(e){}}
+async function wake(){try{if('wakeLock'in navigator){await navigator.wakeLock.request('screen')}}catch(e){}}
 document.addEventListener('click',()=>{try{document.documentElement.requestFullscreen&&!document.fullscreenElement&&document.documentElement.requestFullscreen()}catch(e){};wake()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 wake();
