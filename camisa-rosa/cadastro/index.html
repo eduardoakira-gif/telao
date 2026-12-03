@@ -84,6 +84,24 @@ button:disabled{opacity:.6}
 <script>
 const ENDPOINT = 'https://formsubmit.co/ajax/eduardo.akira@w7m.com.br';
 const $ = id => document.getElementById(id);
+const QKEY = 'pl-pendentes';
+function readQ(){ try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch { return []; } }
+function writeQ(q){ try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch {} }
+function queue(p){ const q = readQ(); q.push(p); writeQ(q); }
+function unqueue(p){ writeQ(readQ().filter(x => !(x.telefone === p.telefone && x.cadastrado_em === p.cadastrado_em))); }
+async function send(p){
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(p) });
+    if (r.ok) { unqueue(p); return true; }
+  } catch (e) {}
+  return false;
+}
+function flush(){ readQ().forEach(send); }
+window.addEventListener('online', flush);
+flush();
+
 const tel = $('tel');
 
 tel.addEventListener('input', () => {
@@ -106,25 +124,21 @@ $('f').addEventListener('submit', async e => {
 
   const btn = $('btn'); btn.disabled = true; btn.textContent = 'Enviando…';
   const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-  try {
-    const r = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        nome, telefone: tel.value, whatsapp_link: 'https://wa.me/55' + digits,
-        cadastrado_em: quando, origem: 'Tablet Pink Lotus',
-        _subject: 'Pink Lotus · novo cadastro: ' + nome,
-        _template: 'table', _captcha: 'false'
-      })
-    });
-    if (!r.ok) throw new Error(r.status);
-    $('f').hidden = true;
-    $('doneMsg').textContent = 'Valeu, ' + nome.split(' ')[0] + '! Vamos te chamar no WhatsApp assim que a camisa rosa ficar disponível.';
-    $('done').hidden = false;
-  } catch (err) {
-    $('err').textContent = 'Não foi possível enviar agora. Confira a internet e tente de novo.';
-    btn.disabled = false; btn.textContent = 'Quero ser avisado';
+  const payload = {
+    nome, telefone: tel.value, whatsapp_link: 'https://wa.me/55' + digits,
+    cadastrado_em: quando, origem: 'Tablet Pink Lotus',
+    _subject: 'Pink Lotus · novo cadastro: ' + nome,
+    _template: 'table', _captcha: 'false'
+  };
+  queue(payload);
+  // Mostra a confirmação em no máximo 1,2 s; o envio segue em segundo plano (e é reenviado se falhar)
+  const res = await Promise.race([send(payload), new Promise(r => setTimeout(() => r('slow'), 1200))]);
+  if (res === false && !navigator.onLine) {
+    $('err').textContent = 'Sem internet no momento. Seu cadastro será enviado assim que a conexão voltar.';
   }
+  $('f').hidden = true;
+  $('doneMsg').textContent = 'Valeu, ' + nome.split(' ')[0] + '! Vamos te chamar no WhatsApp assim que a Pink Lotus ficar disponível.';
+  $('done').hidden = false;
 });
 </script>
 </body>
