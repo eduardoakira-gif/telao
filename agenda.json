@@ -1,6 +1,6 @@
 {
   "source": "COMPETITIVO FLUXO W7M",
-  "updated": "2026-12-09T20:06:20-03:00",
+  "updated": "2026-12-11T01:26:34-03:00",
   "events": [
     {
       "id": "3ijrm7dc3thd6o811dn8ltbjm0@google.com-2026-12-12T18:00:00-03:00",
@@ -21,6 +21,13 @@
       "title": "[EA FC] FC Pro Cup 2",
       "start": "2027-01-03T12:00:00-03:00",
       "end": "2027-01-03T18:00:00-03:00",
+      "live": ""
+    },
+    {
+      "id": "6escird9h2s8e4ui4d455ufr4u@google.com-2027-01-14T17:00:00-03:00",
+      "title": "[VLR] Open Qualify Americas cup",
+      "start": "2027-01-14T17:00:00-03:00",
+      "end": "2027-01-14T20:00:00-03:00",
       "live": ""
     }
   ]
