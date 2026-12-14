@@ -1,14 +1,7 @@
 {
   "source": "COMPETITIVO FLUXO W7M",
-  "updated": "2026-12-12T23:46:54-03:00",
+  "updated": "2026-12-14T03:46:54-03:00",
   "events": [
-    {
-      "id": "3ijrm7dc3thd6o811dn8ltbjm0@google.com-2026-12-12T18:00:00-03:00",
-      "title": "[R6] Six Invitational LCQ",
-      "start": "2026-12-12T18:00:00-03:00",
-      "end": "2026-12-12T21:00:00-03:00",
-      "live": ""
-    },
     {
       "id": "3sm11dktfd0ppuibb0pj5s60t6@google.com-2026-12-13T13:00:00-03:00",
       "title": "[R6] Six Invitational LCQ vs GrumeC7",
@@ -35,6 +28,13 @@
       "title": "[VLR] Open Qualify Americas cup",
       "start": "2027-01-14T17:00:00-03:00",
       "end": "2027-01-14T20:00:00-03:00",
+      "live": ""
+    },
+    {
+      "id": "6kh451sf8esgph4m15g32jqe69@google.com-2027-01-15T18:00:00-03:00",
+      "title": "[R6] Six Invitational Closed Qualify",
+      "start": "2027-01-15T18:00:00-03:00",
+      "end": "2027-01-15T21:00:00-03:00",
       "live": ""
     }
   ]
