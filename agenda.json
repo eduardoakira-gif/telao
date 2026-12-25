@@ -1,6 +1,6 @@
 {
   "source": "COMPETITIVO FLUXO W7M",
-  "updated": "2026-12-14T23:52:02-03:00",
+  "updated": "2026-12-24T21:35:51-03:00",
   "events": [
     {
       "id": "0rfhl99b546t2883rtrl72unma@google.com-2027-01-02T12:00:00-03:00",
@@ -29,6 +29,55 @@
       "start": "2027-01-15T18:00:00-03:00",
       "end": "2027-01-15T21:00:00-03:00",
       "live": ""
+    },
+    {
+      "id": "d9f1b4847a694801935d9ec03447e0fc@google.com-2027-01-23T15:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs Vivo Keyd",
+      "start": "2027-01-23T15:00:00-03:00",
+      "end": "2027-01-23T16:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "3ad174126e3045d18ff005d736a68bcd@google.com-2027-01-24T14:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs PaiN Gaming",
+      "start": "2027-01-24T14:00:00-03:00",
+      "end": "2027-01-24T15:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "931f55e99da34a6bb038cfab7c39a6d6@google.com-2027-01-24T17:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs KaBuM!",
+      "start": "2027-01-24T17:00:00-03:00",
+      "end": "2027-01-24T18:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "32898bf85442430da0d8ef42f9681ae3@google.com-2027-01-30T17:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs FURIA",
+      "start": "2027-01-30T17:00:00-03:00",
+      "end": "2027-01-30T18:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "ae067d27ce76453ab2cf11fdc60be181@google.com-2027-01-31T16:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs LOUD",
+      "start": "2027-01-31T16:00:00-03:00",
+      "end": "2027-01-31T17:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "934acc4b0b6b42838e7dede3c6e320f0@google.com-2027-02-06T14:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs LOS",
+      "start": "2027-02-06T14:00:00-03:00",
+      "end": "2027-02-06T15:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
+    },
+    {
+      "id": "3b4ba72eaab34302bbe8600e80436fd6@google.com-2027-02-07T13:00:00-03:00",
+      "title": "[LOL] Copa CBLOL vs Red Canids",
+      "start": "2027-02-07T13:00:00-03:00",
+      "end": "2027-02-07T14:00:00-03:00",
+      "live": "https://lolesports.com/pt-BR/news/copa-cblol"
     }
   ]
 }
